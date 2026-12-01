@@ -1,0 +1,17 @@
+#[derive(Default)]
+pub struct Day5;
+
+use crate::solution::Solution;
+use anyhow::Result;
+
+impl Solution for Day5 {
+    type Part1Output = usize;
+    fn part1(&self, input: &str) -> Result<Self::Part1Output> {
+        Ok(0)
+    }
+
+    type Part2Output = usize;
+    fn part2(&self, input: &str) -> Result<Self::Part2Output> {
+        Ok(0)
+    }
+}
