@@ -70,7 +70,7 @@ fn value(color: char) -> usize {
 fn frequencies(instructions: &str) -> [usize; 6] {
     let mut frequencies = [0; 6];
     for instr in instructions.chars() {
-        let index = value(instr) as usize;
+        let index = value(instr);
         frequencies[index] += 1;
     }
     frequencies

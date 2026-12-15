@@ -2,7 +2,7 @@
 pub struct Day5;
 
 use crate::solution::Solution;
-use anyhow::{bail, Result};
+use anyhow::{Result, bail};
 use std::collections::{HashSet, VecDeque};
 
 enum Operation {

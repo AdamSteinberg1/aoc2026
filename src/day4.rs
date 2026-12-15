@@ -2,7 +2,7 @@
 pub struct Day4;
 
 use crate::solution::Solution;
-use anyhow::{bail, Result};
+use anyhow::{Result, bail};
 use itertools::Itertools;
 
 #[derive(PartialEq)]
