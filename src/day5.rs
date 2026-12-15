@@ -4,6 +4,7 @@ pub struct Day5;
 use crate::solution::Solution;
 use anyhow::{Result, bail};
 use std::collections::{HashSet, VecDeque};
+use std::str::FromStr;
 
 enum Operation {
     Append(u8),
@@ -29,9 +30,9 @@ impl Operation {
     }
 }
 
-impl TryFrom<&str> for Operation {
-    type Error = anyhow::Error;
-    fn try_from(value: &str) -> Result<Self, Self::Error> {
+impl FromStr for Operation {
+    type Err = anyhow::Error;
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
         Ok(match value.as_bytes() {
             b"[bksp]" => Operation::Bksp,
             b"[oct]" => Operation::Oct,
@@ -101,7 +102,7 @@ where
 }
 
 fn parse_operations(input: &str) -> Result<Vec<Operation>> {
-    input.split_whitespace().map(Operation::try_from).collect()
+    input.split_whitespace().map(str::parse).collect()
 }
 
 fn apply_all(num: u32, operations: &[Operation]) -> impl Iterator<Item = u32> + '_ {

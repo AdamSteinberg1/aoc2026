@@ -5,6 +5,7 @@ use crate::solution::Solution;
 use anyhow::{Context, Result, bail};
 use itertools::Itertools;
 use num_complex::Complex;
+use std::str::FromStr;
 
 type Point = Complex<isize>;
 
@@ -50,10 +51,10 @@ struct Map {
     height: isize,
 }
 
-impl TryFrom<&str> for Map {
-    type Error = anyhow::Error;
+impl FromStr for Map {
+    type Err = anyhow::Error;
 
-    fn try_from(value: &str) -> Result<Self> {
+    fn from_str(value: &str) -> Result<Self> {
         let width = value.lines().next().context("input is empty")?.len() as isize;
         let height = value.lines().count() as isize;
         let elements = value
@@ -136,13 +137,13 @@ impl Map {
 impl Solution for Day3 {
     type Part1Output = usize;
     fn part1(&self, input: &str) -> Result<Self::Part1Output> {
-        let map = Map::try_from(input)?;
+        let map = input.parse::<Map>()?;
         Ok(map.count_all_squares())
     }
 
     type Part2Output = usize;
     fn part2(&self, input: &str) -> Result<Self::Part2Output> {
-        let map = Map::try_from(input)?;
+        let map = input.parse::<Map>()?;
         Ok(map.count_all_rotated_squares())
     }
 }
