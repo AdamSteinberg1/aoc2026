@@ -5,6 +5,7 @@ edition = "2024"
 
 [dependencies]
 anyhow = "1.0.105"
-itertools = "0.15.0"
+itertools = "0.16.0"
 num-complex = "0.4.6"
 num-integer = "0.1.47"
+strum = { version = "0.28", features = ["derive"] }

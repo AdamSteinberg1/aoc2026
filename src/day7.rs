@@ -2,7 +2,7 @@
 pub struct Day7;
 
 use crate::solution::Solution;
-use anyhow::{bail, ensure, Context, Result};
+use anyhow::{Context, Result, bail, ensure};
 use itertools::Itertools;
 use num_complex::Complex;
 use num_integer::gcd;

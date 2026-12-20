@@ -2,7 +2,7 @@
 pub struct Day8;
 
 use crate::solution::Solution;
-use anyhow::{ensure, Context, Result};
+use anyhow::{Context, Result, ensure};
 use itertools::Itertools;
 
 // The sequence starts with the seed. Block `k`, counting from 0, is then appended: the `k + 1`
