@@ -79,8 +79,8 @@ impl FromStr for Instruction {
                 let (x, y) = coords
                     .split_once(",")
                     .context("Could not parse coordinate")?;
-                let x = x.parse::<i64>()?;
-                let y = y.parse::<i64>()?;
+                let x = x.parse()?;
+                let y = y.parse()?;
                 Instruction::At {
                     id: parse_id(id)?,
                     position: Complex::new(x, y),
@@ -88,8 +88,8 @@ impl FromStr for Instruction {
             }
             [id, "is", offset, "from", origin] => {
                 let (x, y) = offset.split_once(",").context("Could not parse offset")?;
-                let x = x.parse::<i64>()?;
-                let y = y.parse::<i64>()?;
+                let x = x.parse()?;
+                let y = y.parse()?;
                 Instruction::From {
                     id: parse_id(id)?,
                     offset: Complex::new(x, y),
@@ -301,7 +301,7 @@ impl Solution for Day7 {
             .lines()
             .map(str::parse)
             .map_ok(|instr: Instruction| (instr.get_id(), instr))
-            .collect::<Result<HashMap<_, _>>>()?;
+            .collect::<Result<_>>()?;
         let shovel = parse_id("SHOVEL")?;
         let location = eval(shovel, &instructions);
         Ok(format!("({},{})", location.re, location.im))

@@ -78,7 +78,7 @@ where
     F: Fn(u32) -> I,
     I: Iterator<Item = u32>,
 {
-    let mut queue = VecDeque::from([(0_u32, 0_u32)]);
+    let mut queue = VecDeque::from([(0, 0)]);
     let mut visited = HashSet::new();
 
     while let Some((current, depth)) = queue.pop_front() {

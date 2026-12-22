@@ -23,7 +23,7 @@ impl Solution for Day1 {
 fn solve(input: &str, compare: fn(&Entry, &Entry) -> Ordering) -> Result<usize> {
     let counts = input
         .lines()
-        .map(|line| line.parse::<usize>())
+        .map(|line| line.parse())
         .process_results(|values| values.counts())?;
     let selected = counts
         .into_iter()

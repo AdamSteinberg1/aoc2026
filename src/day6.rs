@@ -30,12 +30,12 @@ impl FromStr for Graph {
     type Err = anyhow::Error;
 
     fn from_str(input: &str) -> Result<Self> {
-        let mut neighbors: HashMap<Id, Vec<Id>> = HashMap::new();
+        let mut neighbors: HashMap<_, Vec<_>> = HashMap::new();
         for line in input.lines() {
             let (id, line_neighbors) = line.split_once("-").context("missing delimiter '-'")?;
-            let id = id.parse::<Id>()?;
+            let id = id.parse()?;
             for neighbor in line_neighbors.split(',') {
-                let neighbor = neighbor.parse::<Id>()?;
+                let neighbor = neighbor.parse()?;
                 neighbors.entry(id).or_default().push(neighbor);
                 neighbors.entry(neighbor).or_default().push(id);
             }
@@ -173,7 +173,7 @@ fn from_barycentric(
         .iter()
         .zip(weights)
         .map(|(reference_point, weight)| reference_point * weight)
-        .sum::<Complex<i64>>();
+        .sum::<Complex<_>>();
     ensure!(
         weighted_sum % total_weight == Complex::ZERO,
         "{weighted_sum} is not a multiple of {total_weight}, so the point has no whole-number coordinates"

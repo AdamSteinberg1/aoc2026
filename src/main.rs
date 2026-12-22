@@ -34,7 +34,7 @@ const SOLVERS: &[fn(&str) -> Result<()>] = &[
 fn main() -> Result<()> {
     let day_num = env::args().nth(1);
     if let Some(day_num) = day_num {
-        let day_num: usize = day_num
+        let day_num = day_num
             .parse()
             .context("Day number must be a valid integer")?;
         run_day(day_num)?;

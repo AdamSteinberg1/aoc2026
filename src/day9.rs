@@ -128,7 +128,7 @@ impl DirectionSet {
     }
 
     fn len(self) -> usize {
-        self.0.count_ones() as usize
+        self.0.count_ones() as _
     }
 
     fn without(self, direction: Direction) -> Self {
@@ -165,7 +165,7 @@ impl FromStr for Board {
             .flat_map(str::chars)
             .map(Tile::try_from)
             .map_ok(Tile::candidates)
-            .collect::<Result<Vec<_>>>()?;
+            .collect::<Result<_>>()?;
         let width = s.lines().next().context("empty input")?.len();
         let height = s.lines().count();
         Ok(Board {

@@ -55,8 +55,8 @@ impl FromStr for Map {
     type Err = anyhow::Error;
 
     fn from_str(value: &str) -> Result<Self> {
-        let width = value.lines().next().context("input is empty")?.len() as isize;
-        let height = value.lines().count() as isize;
+        let width = value.lines().next().context("input is empty")?.len() as _;
+        let height = value.lines().count() as _;
         let elements = value
             .chars()
             .filter(|c| !c.is_whitespace())
@@ -120,7 +120,7 @@ impl Map {
     }
 
     fn count_all_rotated_squares(&self) -> usize {
-        let trees: Vec<Point> = self.trees().collect();
+        let trees: Vec<_> = self.trees().collect();
         trees
             .iter()
             .cartesian_product(&trees)
