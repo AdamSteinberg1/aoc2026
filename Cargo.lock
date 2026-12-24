@@ -17,6 +17,7 @@ dependencies = [
  "num-complex",
  "num-integer",
  "strum",
+ "unordered-pair",
 ]
 
 [[package]]
@@ -128,3 +129,9 @@ name = "unicode-ident"
 version = "1.0.27"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
+
+[[package]]
+name = "unordered-pair"
+version = "0.2.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "756dde4e9a5b7260a5f9405027847ccc6ff7a624694bda0ca32ffa9091f3d829"
